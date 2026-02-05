@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống MedGemma - Trạm Y tế Việt Nam</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+        
+        :root {
+            --primary: #0f766e;
+            --primary-light: #14b8a6;
+            --primary-dark: #134e4a;
+            --secondary: #0891b2;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            overflow-x: hidden;
+        }
+        
+        /* Header với gradient động */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .header .subtitle {
+            font-size: 1.4rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .badge-container {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .badge:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Navigation */
+        .nav {
+            background: white;
+            box-shadow: 0 2px 10px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+        
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(15, 118, 110, 0.1);
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 5px;
+            height: 3rem;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 5px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px var(--shadow), 0 2px 4px -1px var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px var(--shadow), 0 10px 10px -5px var(--shadow);
+        }
+        
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: white;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+        
+        .card-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .card-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .card-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+        
+        .card-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        /* Comparison Table */
+        .comparison-table {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 1.25rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .comparison-table tr:hover {
+            background: rgba(15, 118, 110, 0.05);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .status-optimal {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .status-warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        
+        .status-not-recommended {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        /* Requirements Section */
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .requirement-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .requirement-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .requirement-value {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .requirement-note {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* Cost Analysis */
+        .cost-breakdown {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px var(--shadow);
+            margin-top: 2rem;
+        }
+        
+        .cost-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .cost-item:last-child {
+            border-bottom: none;
+            padding-top: 1.5rem;
+            margin-top: 0.5rem;
+            border-top: 2px solid var(--primary);
+        }
+        
+        .cost-label {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .cost-value {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+        
+        .cost-note {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-left: 1rem;
+        }
+        
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 80px;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            left: 16px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .timeline-content {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-description {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        .timeline-tasks {
+            list-style: none;
+        }
+        
+        .timeline-tasks li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+        
+        .timeline-tasks li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        /* Checklist */
+        .checklist {
+            background: linear-gradient(135deg, rgba(15, 118, 110, 0.05), rgba(8, 145, 178, 0.05));
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid var(--primary-light);
+        }
+        
+        .checklist-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .checklist-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .checklist-item {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .checklist-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .checklist-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--primary);
+            border-radius: 0.375rem;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .checklist-text {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        /* Alert Box */
+        .alert {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success);
+        }
+        
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid var(--warning);
+        }
+        
+        .alert-info {
+            background: rgba(8, 145, 178, 0.1);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .alert-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .alert-content {
+            flex: 1;
+        }
+        
+        .alert-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Code Block */
+        .code-block {
+            background: var(--bg-dark);
+            color: #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+            margin-top: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .code-block .comment {
+            color: #64748b;
+        }
+        
+        .code-block .keyword {
+            color: #f472b6;
+        }
+        
+        .code-block .string {
+            color: #34d399;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                left: 15px;
+            }
+            
+            .timeline-item {
+                padding-left: 60px;
+            }
+            
+            .comparison-table {
+                overflow-x: auto;
+            }
+        }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        .scroll-top.visible {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Hệ thống Y tế Thông minh MedGemma</h1>
+            <p class="subtitle">Giải pháp AI toàn diện cho Trạm Y tế Việt Nam</p>
+            <div class="badge-container">
+                <div class="badge">🎯 Phòng bệnh hơn chữa bệnh</div>
+                <div class="badge">👤 Lấy người bệnh làm trung tâm</div>
+                <div class="badge">🔒 On-Premise & Bảo mật</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <a href="#overview" class="nav-link active">Tổng quan</a>
+            <a href="#models" class="nav-link">Mô hình AI</a>
+            <a href="#features" class="nav-link">Tính năng</a>
+            <a href="#requirements" class="nav-link">Yêu cầu hệ thống</a>
+            <a href="#deployment" class="nav-link">Triển khai</a>
+            <a href="#costs" class="nav-link">Chi phí</a>
+            <a href="#checklist" class="nav-link">Checklist</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <h2 class="section-title">Tổng quan Hệ thống</h2>
+            <p class="section-subtitle">MedGemma 1.5 là bộ công cụ AI y tế tiên tiến nhất của Google, được tối ưu hóa để triển khai tại các trạm y tế Việt Nam</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title">Mục tiêu</h3>
+                    <p class="card-description">Hỗ trợ bác sĩ, điều dưỡng trong công tác phòng bệnh, sàng lọc sớm và chẩn đoán chính xác</p>
+                    <ul class="card-features">
+                        <li>Giảm 30-40% thời gian khám bệnh</li>
+                        <li>Tăng 15-20% độ chính xác chẩn đoán</li>
+                        <li>Phát hiện sớm 25-30% ca bệnh nguy hiểm</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🔧</div>
+                    <h3 class="card-title">Công nghệ</h3>
+                    <p class="card-description">Sử dụng các mô hình AI tiên tiến nhất từ Google Health</p>
+                    <ul class="card-features">
+                        <li>MedGemma 1.5 4B - Mô hình đa phương thức</li>
+                        <li>HeAR - Phân tích âm thanh sức khỏe</li>
+                        <li>MedASR - Chuyển giọng nói y tế</li>
+                        <li>CXR Foundation - Phân tích X-quang ngực</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3 class="card-title">Hiệu quả Kinh tế</h3>
+                    <p class="card-description">Đầu tư hợp lý với ROI nhanh chóng</p>
+                    <ul class="card-features">
+                        <li>Chi phí đầu tư: ~180 triệu VNĐ</li>
+                        <li>Vận hành/năm: ~23 triệu VNĐ</li>
+                        <li>Hoàn vốn: 18-24 tháng</li>
+                        <li>Tăng 10-15 bệnh nhân/ngày/bác sĩ</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Models Comparison -->
+        <section id="models" class="section">
+            <h2 class="section-title">So sánh Các Mô hình AI</h2>
+            <p class="section-subtitle">Phân tích chi tiết khả năng triển khai của từng mô hình tại trạm y tế Việt Nam</p>
+            
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mô hình</th>
+                            <th>Chức năng chính</th>
+                            <th>Kích thước</th>
+                            <th>GPU cần thiết</th>
+                            <th>RAM</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>MedGemma 1.5 4B</strong></td>
+                            <td>Xử lý đa phương thức (text + hình ảnh y tế)</td>
+                            <td>4B tham số</td>
+                            <td>16GB VRAM</td>
+                            <td>32GB</td>
+                            <td><span class="status-badge status-optimal">✓ TỐT NHẤT</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MedGemma 27B</strong></td>
+                            <td>Phân tích văn bản y tế phức tạp</td>
+                            <td>27B tham số</td>
+                            <td>48GB+ VRAM</td>
+                            <td>128GB</td>
+                            <td><span class="status-badge status-not-recommended">⚠ Yêu cầu cao</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>HeAR</strong></td>
+                            <td>Phân tích âm thanh sức khỏe (ho, thở)</td>
+                            <td>ViT-Large</td>
+                            <td>8GB VRAM</td>
+                            <td>16GB</td>
+                            <td><span class="status-badge status-optimal">✓ Khả thi</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MedASR</strong></td>
+                            <td>Chuyển giọng nói y tế thành văn bản</td>
+                            <td>Conformer</td>
+                            <td>8GB VRAM</td>
+                            <td>16GB</td>
+                            <td><span class="status-badge status-optimal">✓ Khả thi</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>CXR Foundation</strong></td>
+                            <td>Phân tích X-quang ngực</td>
+                            <td>EfficientNet-L2</td>
+                            <td>12GB VRAM</td>
+                            <td>24GB</td>
+                            <td><span class="status-badge status-optimal">✓ Khả thi</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>MedSigLIP</strong></td>
+                            <td>Embedding hình ảnh y tế đa dạng</td>
+                            <td>400M tham số</td>
+                            <td>8GB VRAM</td>
+                            <td>16GB</td>
+                            <td><span class="status-badge status-optimal">✓ Khả thi</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Path Foundation</strong></td>
+                            <td>Phân tích mô bệnh học</td>
+                            <td>ViT-S/16</td>
+                            <td>10GB VRAM</td>
+                            <td>20GB</td>
+                            <td><span class="status-badge status-warning">⚡ Tùy chọn</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="alert alert-success">
+                <div class="alert-icon">💡</div>
+                <div class="alert-content">
+                    <div class="alert-title">Khuyến nghị: MedGemma 1.5 4B</div>
+                    <p>Đây là lựa chọn tối ưu nhất vì cân bằng hoàn hảo giữa hiệu năng và yêu cầu phần cứng. Mô hình này có thể xử lý cả văn bản và hình ảnh y tế, phù hợp với đa số nhu cầu tại trạm y tế.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="section">
+            <h2 class="section-title">Tính năng Chính của Hệ thống</h2>
+            <p class="section-subtitle">5 module chính được tích hợp trong hệ thống</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🖼️</div>
+                    <h3 class="card-title">Module 1: Chẩn đoán Hình ảnh</h3>
+                    <p class="card-description"><strong>Công nghệ:</strong> MedGemma 1.5 4B + CXR Foundation</p>
+                    <ul class="card-features">
+                        <li>Phân tích X-quang ngực (lao, viêm phổi, tràn dịch)</li>
+                        <li>Đọc phim CT/MRI 3D</li>
+                        <li>Nhận diện tổn thương da liễu</li>
+                        <li>So sánh hình ảnh theo thời gian</li>
+                        <li>Định vị giải phẫu với bounding box</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🎙️</div>
+                    <h3 class="card-title">Module 2: Phân tích Âm thanh</h3>
+                    <p class="card-description"><strong>Công nghệ:</strong> HeAR (Health Acoustic Representations)</p>
+                    <ul class="card-features">
+                        <li>Sàng lọc lao phổi qua tiếng ho (giảm 58% lỗi)</li>
+                        <li>Đánh giá COPD, hen suyễn qua âm thở</li>
+                        <li>Phát hiện COVID-19</li>
+                        <li>Thu thập dữ liệu từ xa qua điện thoại</li>
+                        <li>Chỉ cần 2 giây ghi âm</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🗣️</div>
+                    <h3 class="card-title">Module 3: Chuyển đổi Giọng nói</h3>
+                    <p class="card-description"><strong>Công nghệ:</strong> MedASR</p>
+                    <ul class="card-features">
+                        <li>Tự động ghi chép bệnh án (giảm 82% lỗi)</li>
+                        <li>Hiểu thuật ngữ y khoa Việt Nam</li>
+                        <li>Tiết kiệm 30-40% thời gian khám</li>
+                        <li>Bác sĩ tập trung vào bệnh nhân</li>
+                        <li>Hỗ trợ đa ngôn ngữ</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📋</div>
+                    <h3 class="card-title">Module 4: Hồ sơ Bệnh án Điện tử</h3>
+                    <p class="card-description"><strong>Công nghệ:</strong> MedGemma 1.5 4B</p>
+                    <ul class="card-features">
+                        <li>Trích xuất kết quả xét nghiệm tự động</li>
+                        <li>Tương thích chuẩn FHIR quốc tế</li>
+                        <li>Tóm tắt hồ sơ thông minh</li>
+                        <li>Cảnh báo tương tác thuốc</li>
+                        <li>Phân tích xu hướng sức khỏe</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🔬</div>
+                    <h3 class="card-title">Module 5: Mô bệnh học</h3>
+                    <p class="card-description"><strong>Công nghệ:</strong> Path Foundation (Tùy chọn)</p>
+                    <ul class="card-features">
+                        <li>Phân loại mô lành/ác tính</li>
+                        <li>Hỗ trợ chẩn đoán ung thư</li>
+                        <li>Xử lý whole-slide images</li>
+                        <li>Chỉ áp dụng nếu có khả năng sinh thiết</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- System Requirements -->
+        <section id="requirements" class="section">
+            <h2 class="section-title">Yêu cầu Hệ thống Tối thiểu</h2>
+            <p class="section-subtitle">Điều kiện cần thiết để triển khai thành công hệ thống MedGemma</p>
+            
+            <div class="alert alert-info">
+                <div class="alert-icon">⚙️</div>
+                <div class="alert-content">
+                    <div class="alert-title">Cấu hình Được Khuyến nghị</div>
+                    <p>Đây là cấu hình tối ưu cho việc chạy tất cả các module một cách mượt mà và ổn định trong môi trường sản xuất thực tế.</p>
+                </div>
+            </div>
+            
+            <div class="requirements-grid">
+                <div class="requirement-card">
+                    <div class="requirement-title">🎮 GPU (Quan trọng nhất)</div>
+                    <div class="requirement-value">RTX 4090 24GB</div>
+                    <div class="requirement-note">Hoặc RTX A5000 24GB. Tối thiểu: RTX 3060 12GB hoặc RTX 4060 16GB</div>
+                </div>
+                
+                <div class="requirement-card">
+                    <div class="requirement-title">💾 RAM</div>
+                    <div class="requirement-value">64GB DDR4</div>
+                    <div class="requirement-note">Tối thiểu: 32GB. Khuyến nghị ECC RAM cho độ tin cậy cao</div>
+                </div>
+                
+                <div class="requirement-card">
+                    <div class="requirement-title">🖥️ CPU</div>
+                    <div class="requirement-value">Intel i9 Gen 12+</div>
+                    <div class="requirement-note">Hoặc AMD Ryzen 9. Tối thiểu: Intel i7 Gen 11+ / Ryzen 7</div>
+                </div>
+                
+                <div class="requirement-card">
+                    <div class="requirement-title">💿 Lưu trữ</div>
+                    <div class="requirement-value">NVMe SSD 1TB+</div>
+                    <div class="requirement-note">Tối thiểu: SSD 500GB. Tốc độ đọc/ghi >3000MB/s</div>
+                </div>
+                
+                <div class="requirement-card">
+                    <div class="requirement-title">🌐 Mạng nội bộ</div>
+                    <div class="requirement-value">1Gbps LAN</div>
+                    <div class="requirement-note">Cáp Cat6 trở lên. Switch managed cho QoS</div>
+                </div>
+                
+                <div class="requirement-card">
+                    <div class="requirement-title">🔌 Nguồn điện</div>
+                    <div class="requirement-value">1000W 80+ Gold</div>
+                    <div class="requirement-note">UPS 2000VA để bảo vệ khi mất điện</div>
+                </div>
+                
+                <div class="requirement-card">
+                    <div class="requirement-title">🌡️ Làm mát</div>
+                    <div class="requirement-value">AIO Liquid Cooler</div>
+                    <div class="requirement-note">Hoặc Air Cooler cao cấp. Nhiệt độ phòng <25°C</div>
+                </div>
+                
+                <div class="requirement-card">
+                    <div class="requirement-title">💻 Hệ điều hành</div>
+                    <div class="requirement-value">Ubuntu 22.04 LTS</div>
+                    <div class="requirement-note">Hoặc RHEL 9. Kernel 5.15+, CUDA 12.1+</div>
+                </div>
+            </div>
+            
+            <div class="cost-breakdown">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary-dark);">📊 Chi phí Phần cứng Chi tiết</h3>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label">GPU RTX 4090 24GB</span>
+                    </div>
+                    <span class="cost-value">80-90 triệu VNĐ</span>
+                </div>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label">CPU + Mainboard (i9-13900K + Z790)</span>
+                    </div>
+                    <span class="cost-value">25-30 triệu VNĐ</span>
+                </div>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label">RAM 64GB DDR5</span>
+                    </div>
+                    <span class="cost-value">8-10 triệu VNĐ</span>
+                </div>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label">NVMe SSD 2TB (Samsung 990 Pro)</span>
+                    </div>
+                    <span class="cost-value">5-6 triệu VNĐ</span>
+                </div>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label">PSU 1000W + Case + Cooling</span>
+                    </div>
+                    <span class="cost-value">8-10 triệu VNĐ</span>
+                </div>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label">UPS 2000VA</span>
+                    </div>
+                    <span class="cost-value">6-8 triệu VNĐ</span>
+                </div>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label">NAS Backup + Mạng + Phụ kiện</span>
+                    </div>
+                    <span class="cost-value">10-12 triệu VNĐ</span>
+                </div>
+                
+                <div class="cost-item">
+                    <div>
+                        <span class="cost-label"><strong>TỔNG CHI PHÍ PHẦN CỨNG</strong></span>
+                        <span class="cost-note">Giá có thể dao động ±10% tùy thời điểm</span>
+                    </div>
+                    <span class="cost-value" style="font-size: 1.75rem;">142-166 triệu VNĐ</span>
+                </div>
+            </div>
+            
+            <div class="alert alert-warning" style="margin-top: 2rem;">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">
+                    <div class="alert-title">Lưu ý Quan trọng về Phần cứng</div>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li>GPU là thành phần quan trọng nhất - không nên tiết kiệm chi phí</li>
+                        <li>VRAM của GPU quyết định số mô hình có thể chạy đồng thời</li>
+                        <li>RAM hệ thống cần gấp đôi VRAM GPU để tránh bottleneck</li>
+                        <li>Không sử dụng GPU gaming cho môi trường 24/7 - nên chọn GPU workstation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deployment Timeline -->
+        <section id="deployment" class="section">
+            <h2 class="section-title">Lộ trình Triển khai</h2>
+            <p class="section-subtitle">Kế hoạch triển khai chi tiết trong 6 tháng</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Giai đoạn 1: Chuẩn bị (Tháng 1-2)</h3>
+                        <p class="timeline-description">Mua sắm, lắp đặt phần cứng và chuẩn bị hạ tầng</p>
+                        <ul class="timeline-tasks">
+                            <li>Mua sắm GPU workstation theo cấu hình khuyến nghị</li>
+                            <li>Thiết lập hạ tầng mạng: LAN 1Gbps, switch managed, cáp Cat6</li>
+                            <li>Cài đặt UPS 2000VA và hệ thống làm mát</li>
+                            <li>Download các mô hình từ Hugging Face (MedGemma 4B: ~8GB, HeAR: ~1.5GB, MedASR: ~500MB, CXR: ~2GB)</li>
+                            <li>Cài đặt Ubuntu 22.04 LTS + CUDA 12.1 + PyTorch 2.1</li>
+                            <li>Đào tạo nhóm IT: Linux, Docker, GPU management, model serving</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Giai đoạn 2: Pilot Test (Tháng 3-4)</h3>
+                        <p class="timeline-description">Thử nghiệm với quy mô nhỏ và thu thập phản hồi</p>
+                        <ul class="timeline-tasks">
+                            <li>Chạy thử nghiệm tại 1-2 phòng khám với 2-3 bác sĩ</li>
+                            <li>Fine-tune MedGemma với 500-1000 ca bệnh Việt Nam (nếu có dữ liệu)</li>
+                            <li>Thu thập feedback: độ chính xác, tốc độ, độ hữu ích từ bác sĩ</li>
+                            <li>Đánh giá hiệu năng: thời gian inference, memory usage, GPU utilization</li>
+                            <li>Điều chỉnh UI/UX dựa trên phản hồi thực tế</li>
+                            <li>Kiểm tra bảo mật: encryption, access control, audit logs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Giai đoạn 3: Triển khai Toàn bộ (Tháng 5-6)</h3>
+                        <p class="timeline-description">Mở rộng ra toàn bộ trạm y tế</p>
+                        <ul class="timeline-tasks">
+                            <li>Đào tạo 100% bác sĩ, điều dưỡng: 2 ngày lý thuyết + 3 ngày thực hành</li>
+                            <li>Tích hợp với HIS (Hospital Information System) hiện có qua HL7/FHIR</li>
+                            <li>Thiết lập quy trình backup tự động: daily incremental, weekly full</li>
+                            <li>Chính thức đưa vào vận hành toàn trạm</li>
+                            <li>Thiết lập hotline hỗ trợ kỹ thuật 24/7</li>
+                            <li>Monitoring: Grafana + Prometheus cho GPU, RAM, disk, uptime</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Giai đoạn 4: Tối ưu hóa (Tháng 7+)</h3>
+                        <p class="timeline-description">Cải tiến liên tục và mở rộng tính năng</p>
+                        <ul class="timeline-tasks">
+                            <li>Phân tích dữ liệu sử dụng: model accuracy, false positive/negative rate</li>
+                            <li>Fine-tune định kỳ với dữ liệu mới (quarterly)</li>
+                            <li>Cập nhật mô hình khi Google phát hành phiên bản mới</li>
+                            <li>Mở rộng: thêm Path Foundation nếu có nhu cầu sinh thiết</li>
+                            <li>Chia sẻ kinh nghiệm với các trạm y tế khác trong mạng lưới</li>
+                            <li>Nghiên cứu tích hợp thêm mô hình mới (ECG analysis, ultrasound AI)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cost Analysis -->
+        <section id="costs" class="section">
+            <h2 class="section-title">Phân tích Chi phí Toàn diện</h2>
+            <p class="section-subtitle">Đầu tư ban đầu và chi phí vận hành dài hạn</p>
+            
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">💵</div>
+                    <h3 class="card-title">Đầu tư Ban đầu</h3>
+                    <div class="cost-breakdown" style="box-shadow: none; padding: 0; margin-top: 1rem;">
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Phần cứng</span>
+                            <span class="cost-value" style="font-size: 1rem;">145 triệu</span>
+                        </div>
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Phần mềm & License</span>
+                            <span class="cost-value" style="font-size: 1rem;">0 triệu</span>
+                        </div>
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Đào tạo</span>
+                            <span class="cost-value" style="font-size: 1rem;">15 triệu</span>
+                        </div>
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Tích hợp & Setup</span>
+                            <span class="cost-value" style="font-size: 1rem;">20 triệu</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="cost-label"><strong>TỔNG</strong></span>
+                            <span class="cost-value">~180 triệu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📅</div>
+                    <h3 class="card-title">Vận hành Hàng năm</h3>
+                    <div class="cost-breakdown" style="box-shadow: none; padding: 0; margin-top: 1rem;">
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Điện năng (8h/ngày)</span>
+                            <span class="cost-value" style="font-size: 1rem;">8 triệu</span>
+                        </div>
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Bảo trì phần cứng</span>
+                            <span class="cost-value" style="font-size: 1rem;">5 triệu</span>
+                        </div>
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Nâng cấp & Fine-tune</span>
+                            <span class="cost-value" style="font-size: 1rem;">10 triệu</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="cost-label"><strong>TỔNG</strong></span>
+                            <span class="cost-value">~23 triệu</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h3 class="card-title">Lợi ích Hàng năm</h3>
+                    <div class="cost-breakdown" style="box-shadow: none; padding: 0; margin-top: 1rem;">
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Tăng năng suất khám</span>
+                            <span class="cost-value" style="font-size: 1rem; color: var(--success);">+50 triệu</span>
+                        </div>
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Giảm chi phí nhân công</span>
+                            <span class="cost-value" style="font-size: 1rem; color: var(--success);">+30 triệu</span>
+                        </div>
+                        <div class="cost-item" style="padding: 0.75rem 0;">
+                            <span class="cost-label">Nâng cao chất lượng</span>
+                            <span class="cost-value" style="font-size: 1rem; color: var(--success);">+40 triệu</span>
+                        </div>
+                        <div class="cost-item">
+                            <span class="cost-label"><strong>ROI</strong></span>
+                            <span class="cost-value" style="color: var(--success);">18-24 tháng</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-success" style="margin-top: 2rem;">
+                <div class="alert-icon">💰</div>
+                <div class="alert-content">
+                    <div class="alert-title">Hiệu quả Đầu tư Cao</div>
+                    <p><strong>Lợi ích:</strong> Với chi phí đầu tư 180 triệu và vận hành 23 triệu/năm, hệ thống mang lại lợi ích ước tính ~120 triệu/năm. ROI chỉ trong 18-24 tháng, sau đó là lợi nhuận ròng hàng năm.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Implementation Checklist -->
+        <section id="checklist" class="section">
+            <h2 class="section-title">Checklist Triển khai Chi tiết</h2>
+            <p class="section-subtitle">Danh sách kiểm tra đầy đủ các điều kiện cần thiết</p>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>✅</span>
+                    <span>1. Chuẩn bị Hạ tầng Phần cứng</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">GPU RTX 4090 24GB hoặc RTX A5000 24GB</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">RAM 64GB DDR4/DDR5 (tối thiểu 32GB)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">CPU Intel i9 Gen 12+ hoặc AMD Ryzen 9</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">NVMe SSD 1TB+ (tốc độ >3000MB/s)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">PSU 1000W 80+ Gold với UPS 2000VA</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Hệ thống làm mát AIO hoặc Air Cooler cao cấp</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>🌐</span>
+                    <span>2. Hạ tầng Mạng & Backup</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">LAN 1Gbps với cáp Cat6 trở lên</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Managed Switch hỗ trợ QoS và VLAN</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">NAS 4-bay với RAID 5/6 cho backup</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Firewall phần cứng hoặc pfSense</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Kế hoạch backup 3-2-1 (3 bản, 2 phương tiện, 1 offsite)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>💻</span>
+                    <span>3. Phần mềm & Môi trường</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Ubuntu 22.04 LTS hoặc RHEL 9</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">NVIDIA Driver 535+ và CUDA 12.1+</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Python 3.10+ với PyTorch 2.1+ và Transformers</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Docker & Docker Compose cho containerization</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">FastAPI hoặc Flask cho model serving</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">PostgreSQL 14+ cho database</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>🤖</span>
+                    <span>4. Download & Cài đặt Mô hình</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">MedGemma 1.5 4B từ Hugging Face (~8GB)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">HeAR model (~1.5GB)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">MedASR Conformer (~500MB)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">CXR Foundation EfficientNet-L2 (~2GB)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">MedSigLIP (~800MB)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Kiểm tra model checksum & integrity</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>🔒</span>
+                    <span>5. Bảo mật & Tuân thủ</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Mã hóa dữ liệu: AES-256 cho storage, TLS 1.3 cho transit</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">RBAC: Phân quyền bác sĩ, điều dưỡng, admin</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Audit logging: Log mọi truy cập và thay đổi</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Tuân thủ Nghị định 153/2018/NĐ-CP</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Tuân thủ Thông tư 46/2018/TT-BYT về HSBA điện tử</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Quy trình xử lý data breach</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>👥</span>
+                    <span>6. Đào tạo Nhân sự</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Đào tạo IT: Linux, GPU management, model deployment</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Đào tạo bác sĩ: Cách sử dụng module chẩn đoán hình ảnh</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Đào tạo điều dưỡng: Thu thập dữ liệu, sử dụng HeAR</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Workshop 2 ngày lý thuyết + 3 ngày thực hành</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Tài liệu hướng dẫn bằng tiếng Việt</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Hotline hỗ trợ 24/7 trong 6 tháng đầu</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>🧪</span>
+                    <span>7. Testing & Validation</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Unit test cho từng module (coverage >80%)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Integration test với HIS hiện có</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Load testing: 50 concurrent users</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Accuracy validation với 100+ ca bệnh thực tế</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Security penetration testing</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">UAT (User Acceptance Testing) với bác sĩ</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checklist">
+                <div class="checklist-title">
+                    <span>📊</span>
+                    <span>8. Monitoring & Maintenance</span>
+                </div>
+                <div class="checklist-items">
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Grafana + Prometheus cho real-time monitoring</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">GPU metrics: utilization, temperature, memory</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Model inference latency tracking</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Disk space, RAM usage alerts</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Automated backup verification (weekly)</div>
+                    </div>
+                    <div class="checklist-item">
+                        <div class="checklist-checkbox">✓</div>
+                        <div class="checklist-text">Kế hoạch disaster recovery (RTO <4h, RPO <1h)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Example -->
+        <section class="section">
+            <h2 class="section-title">Ví dụ Code Triển khai</h2>
+            <p class="section-subtitle">Mẫu code Python để load và chạy MedGemma 1.5 4B</p>
+            
+            <div class="code-block">
+<span class="comment"># File: medgemma_inference.py</span>
+<span class="comment"># Ví dụ code để load và sử dụng MedGemma 1.5 4B</span>
+
+<span class="keyword">import</span> torch
+<span class="keyword">from</span> transformers <span class="keyword">import</span> AutoModelForCausalLM, AutoTokenizer
+<span class="keyword">from</span> PIL <span class="keyword">import</span> Image
+
+<span class="comment"># 1. Load model và tokenizer</span>
+model_name = <span class="string">"google/medgemma-1.5-4b"</span>
+
+<span class="comment"># Kiểm tra GPU có sẵn không</span>
+device = <span class="string">"cuda"</span> <span class="keyword">if</span> torch.cuda.is_available() <span class="keyword">else</span> <span class="string">"cpu"</span>
+print(<span class="string">f"Using device: {device}"</span>)
+
+<span class="comment"># Load model với float16 để tiết kiệm VRAM</span>
+model = AutoModelForCausalLM.from_pretrained(
+    model_name,
+    torch_dtype=torch.float16,
+    device_map=<span class="string">"auto"</span>,
+    trust_remote_code=<span class="keyword">True</span>
+)
+
+tokenizer = AutoTokenizer.from_pretrained(
+    model_name,
+    trust_remote_code=<span class="keyword">True</span>
+)
+
+<span class="comment"># 2. Ví dụ: Phân tích X-quang ngực</span>
+<span class="keyword">def</span> analyze_chest_xray(image_path, clinical_history):
+    <span class="string">"""
+    Phân tích X-quang ngực với thông tin lâm sàng
+    
+    Args:
+        image_path: Đường dẫn đến file X-quang
+        clinical_history: Tiền sử lâm sàng của bệnh nhân
+    
+    Returns:
+        Kết quả phân tích AI
+    """</span>
+    <span class="comment"># Load hình ảnh</span>
+    image = Image.open(image_path)
+    
+    <span class="comment"># Tạo prompt</span>
+    prompt = <span class="string">f"""
+    Phân tích X-quang ngực sau đây:
+    
+    Tiền sử lâm sàng: {clinical_history}
+    
+    Hãy đưa ra:
+    1. Mô tả các phát hiện trên phim
+    2. Chẩn đoán hình ảnh có thể
+    3. Đề xuất xét nghiệm bổ sung (nếu cần)
+    """</span>
+    
+    <span class="comment"># Tokenize input</span>
+    inputs = tokenizer(
+        prompt,
+        images=image,
+        return_tensors=<span class="string">"pt"</span>
+    ).to(device)
+    
+    <span class="comment"># Generate response</span>
+    <span class="keyword">with</span> torch.no_grad():
+        outputs = model.generate(
+            **inputs,
+            max_new_tokens=512,
+            temperature=0.7,
+            top_p=0.9,
+            do_sample=<span class="keyword">True</span>
+        )
+    
+    <span class="comment"># Decode kết quả</span>
+    result = tokenizer.decode(outputs[0], skip_special_tokens=<span class="keyword">True</span>)
+    
+    <span class="keyword">return</span> result
+
+<span class="comment"># 3. Ví dụ sử dụng</span>
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    result = analyze_chest_xray(
+        image_path=<span class="string">"patient_xray.jpg"</span>,
+        clinical_history=<span class="string">"Bệnh nhân nam, 45 tuổi, ho kéo dài 3 tuần, sốt nhẹ"</span>
+    )
+    
+    print(<span class="string">"Kết quả phân tích AI:"</span>)
+    print(result)
+    
+    <span class="comment"># Lưu ý: Kết quả AI chỉ mang tính chất tham khảo</span>
+    <span class="comment"># Bác sĩ phải là người đưa ra quyết định chẩn đoán cuối cùng</span>
+            </div>
+            
+            <div class="alert alert-warning" style="margin-top: 1rem;">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">
+                    <div class="alert-title">Quan trọng: Vai trò của AI</div>
+                    <p>Code trên chỉ là ví dụ minh họa. Trong thực tế, cần thêm nhiều lớp validation, error handling, logging, và đặc biệt là <strong>không bao giờ</strong> để AI tự động ra quyết định y khoa mà không có sự giám sát của bác sĩ.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Recommendations -->
+        <section class="section">
+            <h2 class="section-title">Khuyến nghị Cuối cùng</h2>
+            
+            <div class="alert alert-success">
+                <div class="alert-icon">✅</div>
+                <div class="alert-content">
+                    <div class="alert-title">Hệ thống Khả thi và Hiệu quả</div>
+                    <p><strong>MedGemma 1.5 4B hoàn toàn phù hợp để triển khai tại trạm y tế Việt Nam.</strong> Với yêu cầu phần cứng hợp lý (~180 triệu VNĐ), chi phí vận hành thấp (~23 triệu/năm), và khả năng hoàn vốn nhanh (18-24 tháng), đây là giải pháp AI y tế tối ưu nhất hiện nay.</p>
+                </div>
+            </div>
+            
+            <div class="card-grid" style="margin-top: 2rem;">
+                <div class="card">
+                    <h3 class="card-title">🎯 Bắt đầu từ đâu?</h3>
+                    <ul class="card-features">
+                        <li>Pilot test với 1-2 phòng khám trong 2-3 tháng</li>
+                        <li>Bắt đầu với module đơn giản nhất: MedASR (ghi chép tự động)</li>
+                        <li>Sau đó mở rộng sang HeAR (sàng lọc lao) - nhu cầu cao ở VN</li>
+                        <li>Cuối cùng triển khai MedGemma cho chẩn đoán hình ảnh</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">⚠️ Những điều cần tránh</h3>
+                    <ul class="card-features">
+                        <li>Không mua GPU gaming cho môi trường 24/7</li>
+                        <li>Không bỏ qua UPS - mất điện giữa chừng rất nguy hiểm</li>
+                        <li>Không triển khai toàn bộ ngay - phải có pilot test</li>
+                        <li>Không để AI tự quyết định - luôn cần bác sĩ xác nhận</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3 class="card-title">🚀 Bước tiếp theo</h3>
+                    <ul class="card-features">
+                        <li>Xin phê duyệt ngân sách từ lãnh đạo</li>
+                        <li>Chọn nhà cung cấp phần cứng uy tín</li>
+                        <li>Tuyển/đào tạo 1-2 kỹ sư AI/ML có kinh nghiệm GPU</li>
+                        <li>Liên hệ các trạm y tế đã triển khai để học kinh nghiệm</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 style="margin-bottom: 1rem;">🏥 Hệ thống Y tế Thông minh MedGemma</h3>
+            <p style="opacity: 0.8; max-width: 800px; margin: 0 auto;">
+                Tài liệu này được tạo để hỗ trợ các trạm y tế Việt Nam trong việc đánh giá và triển khai 
+                công nghệ AI y tế. Mọi thông tin mang tính chất tham khảo và nên được xem xét kỹ lưỡng 
+                trước khi đưa ra quyết định đầu tư.
+            </p>
+            <p style="margin-top: 1.5rem; opacity: 0.6; font-size: 0.9rem;">
+                Phiên bản: 1.0-2026 | Made by @BinhMinhAI
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                // Update active link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Smooth scroll
+                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Update active nav on scroll
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
